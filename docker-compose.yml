@@ -1,0 +1,22 @@
+# Local development database. Production uses a hosted PostgreSQL (see docs/DEPLOYMENT.md).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: flowdesk-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-flowdesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-flowdesk_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-flowdesk}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - flowdesk_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-flowdesk} -d $${POSTGRES_DB:-flowdesk}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  flowdesk_pgdata:
