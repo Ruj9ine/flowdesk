@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: flowdesk
+          POSTGRES_PASSWORD: flowdesk_dev_password
+          POSTGRES_DB: flowdesk
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U flowdesk" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://flowdesk:flowdesk_dev_password@localhost:5432/flowdesk
+      TEST_DATABASE_URL: postgresql://flowdesk:flowdesk_dev_password@localhost:5432/flowdesk_test
+      E2E_DATABASE_URL: postgresql://flowdesk:flowdesk_dev_password@localhost:5432/flowdesk_e2e
+      USE_PRISMA_MIGRATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Create test databases
+        run: |
+          PGPASSWORD=flowdesk_dev_password psql -h localhost -U flowdesk -d postgres -c "create database flowdesk_test" -c "create database flowdesk_e2e"
+      - name: Verify migrations apply cleanly (real Prisma migrate)
+        run: npm run db:migrate
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+        env:
+          JWT_SECRET: ci-build-secret-ci-build-secret-ci-build
+      - name: API tests
+        run: npm run test:api
+      - name: Web tests
+        run: npm run test:web
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: End-to-end tests
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results

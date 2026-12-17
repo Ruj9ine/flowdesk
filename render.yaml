@@ -1,0 +1,19 @@
+# Render Blueprint for the API. Secrets are set in the Render dashboard (sync: false), never committed.
+services:
+  - type: web
+    name: flowdesk-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci && npm run build --workspace=apps/api
+    startCommand: npm run db:migrate --workspace=apps/api && npm run start --workspace=apps/api
+    healthCheckPath: /api/v1/health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: DATABASE_URL, sync: false }      # Neon connection string
+      - { key: JWT_SECRET, sync: false }        # openssl rand -base64 48
+      - { key: CLIENT_URL, sync: false }        # https://<your-app>.vercel.app
+      - { key: COOKIE_SAMESITE, value: lax }
+      - { key: TRUST_PROXY, value: "2" }        # Vercel rewrite + Render proxy
+      - { key: LOG_LEVEL, value: info }
