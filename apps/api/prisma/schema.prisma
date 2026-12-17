@@ -1,5 +1,6 @@
 
 generator client {
+  engineType = "client"
   provider = "prisma-client-js"
 }
 
@@ -44,13 +45,15 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  memberships      Membership[]
-  createdWorkspaces Workspace[] @relation("WorkspaceCreator")
-  createdProjects  Project[]    @relation("ProjectCreator")
-  createdTasks     Task[]       @relation("TaskCreator")
-  assignedTasks    Task[]       @relation("TaskAssignee")
-  comments         Comment[]
-  activities       Activity[]   @relation("ActivityActor")
+  memberships       Membership[]
+  createdWorkspaces Workspace[]  @relation("WorkspaceCreator")
+  createdProjects   Project[]    @relation("ProjectCreator")
+  createdTasks      Task[]       @relation("TaskCreator")
+  assignedTasks     Task[]       @relation("TaskAssignee")
+  comments          Comment[]
+  activities        Activity[]   @relation("ActivityActor")
+  sessions          Session[]
+  sentInvitations   Invitation[] @relation("InvitationSender")
 }
 
 model Workspace {
@@ -67,6 +70,7 @@ model Workspace {
   projects    Project[]
   tasks       Task[]
   activities  Activity[]
+  invitations Invitation[]
 
   @@index([createdById])
 }
@@ -90,6 +94,7 @@ model Project {
   name        String
   description String?
   status      ProjectStatus @default(ACTIVE)
+  dueDate     DateTime?
   workspaceId String
   createdById String
   createdAt   DateTime      @default(now())
@@ -111,6 +116,7 @@ model Task {
   priority    TaskPriority @default(MEDIUM)
   position    Float        @default(0)
   dueDate     DateTime?
+  completedAt DateTime?
   workspaceId String
   projectId   String
   createdById String
@@ -125,7 +131,10 @@ model Task {
   comments  Comment[]
 
   @@index([workspaceId, status])
-  @@index([projectId, status])
+  @@index([projectId, status, position])
+  @@index([workspaceId, dueDate])
+  @@index([workspaceId, assigneeId])
+  @@index([workspaceId, completedAt])
   @@index([assigneeId])
   @@index([createdById])
 }
@@ -161,4 +170,38 @@ model Activity {
   @@index([workspaceId, createdAt])
   @@index([entityType, entityId])
   @@index([actorId])
+}
+
+/// Server-side refresh-token session. Only a SHA-256 hash of the token is stored.
+model Session {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  userAgent String?
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+model Invitation {
+  id          String        @id @default(uuid())
+  workspaceId String
+  email       String
+  role        WorkspaceRole @default(MEMBER)
+  tokenHash   String        @unique
+  invitedById String
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdAt   DateTime      @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  invitedBy User      @relation("InvitationSender", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, acceptedAt])
+  @@index([email, acceptedAt])
 }
