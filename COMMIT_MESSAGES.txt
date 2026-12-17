@@ -1,0 +1,292 @@
+# One conventional commit message per file (apply in any grouping you prefer).
+
+.env.example
+    chore: add env example without real credentials
+.github/workflows/ci.yml
+    ci: run typecheck, build, unit, integration and E2E tests
+.gitignore
+    chore: ignore build output, env files and test artifacts
+README.md
+    docs: write README with setup, architecture, testing and limitations
+apps/api/.env.example
+    chore: add env example without real credentials
+apps/api/package.json
+    build(api): declare runtime, test and tooling dependencies
+apps/api/prisma/migrations/20261104000000_init/migration.sql
+    feat(db): add initial migration with sessions, invitations and indexes
+apps/api/prisma/migrations/migration_lock.toml
+    feat(db): add initial migration with sessions, invitations and indexes
+apps/api/prisma/schema.prisma
+    fix(db): sync Prisma schema with migration and use the client engine
+apps/api/prisma/seed.ts
+    feat(db): add demo seed data
+apps/api/src/app.ts
+    fix(api): wire routes, env validation, CSRF, rate limits and error handling
+apps/api/src/config/env.ts
+    fix(api): wire routes, env validation, CSRF, rate limits and error handling
+apps/api/src/lib/activity.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/errors.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/http.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/logger.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/permissions.test.ts
+    test: add automated tests
+apps/api/src/lib/permissions.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/prisma.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/schemas.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/serializers.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/slug.ts
+    feat(api): shared errors, permissions, validation and logging utilities
+apps/api/src/lib/validation.test.ts
+    test: add automated tests
+apps/api/src/middleware/csrf.middleware.ts
+    fix(api): wire routes, env validation, CSRF, rate limits and error handling
+apps/api/src/middleware/error.middleware.ts
+    fix(api): wire routes, env validation, CSRF, rate limits and error handling
+apps/api/src/middleware/membership.middleware.ts
+    fix(api): wire routes, env validation, CSRF, rate limits and error handling
+apps/api/src/middleware/not-found.middleware.ts
+    fix(api): wire routes, env validation, CSRF, rate limits and error handling
+apps/api/src/middleware/rate-limit.middleware.ts
+    fix(api): wire routes, env validation, CSRF, rate limits and error handling
+apps/api/src/modules/activity/activity.routes.ts
+    feat(api): workspace and entity activity feed
+apps/api/src/modules/auth/auth.controller.ts
+    feat(api): complete auth with refresh sessions, cookies and validation
+apps/api/src/modules/auth/auth.cookies.ts
+    feat(api): complete auth with refresh sessions, cookies and validation
+apps/api/src/modules/auth/auth.middleware.ts
+    feat(api): complete auth with refresh sessions, cookies and validation
+apps/api/src/modules/auth/auth.routes.ts
+    feat(api): complete auth with refresh sessions, cookies and validation
+apps/api/src/modules/auth/auth.schemas.ts
+    feat(api): complete auth with refresh sessions, cookies and validation
+apps/api/src/modules/auth/auth.service.ts
+    feat(api): complete auth with refresh sessions, cookies and validation
+apps/api/src/modules/auth/password.test.ts
+    test: add automated tests
+apps/api/src/modules/auth/password.ts
+    feat(api): complete auth with refresh sessions, cookies and validation
+apps/api/src/modules/auth/token.ts
+    feat(api): complete auth with refresh sessions, cookies and validation
+apps/api/src/modules/comments/comment.routes.ts
+    feat(api): task comments with authorship rules
+apps/api/src/modules/comments/comment.service.ts
+    feat(api): task comments with authorship rules
+apps/api/src/modules/dashboard/dashboard.routes.ts
+    feat(api): dashboard and analytics from real data
+apps/api/src/modules/dashboard/dashboard.service.ts
+    feat(api): dashboard and analytics from real data
+apps/api/src/modules/members/member.controller.ts
+    feat(api): members, invitations and role management
+apps/api/src/modules/members/member.routes.ts
+    feat(api): members, invitations and role management
+apps/api/src/modules/members/member.schemas.ts
+    feat(api): members, invitations and role management
+apps/api/src/modules/members/member.service.ts
+    feat(api): members, invitations and role management
+apps/api/src/modules/projects/project.controller.ts
+    feat(api): project CRUD with progress calculation
+apps/api/src/modules/projects/project.routes.ts
+    feat(api): project CRUD with progress calculation
+apps/api/src/modules/projects/project.schemas.ts
+    feat(api): project CRUD with progress calculation
+apps/api/src/modules/projects/project.service.ts
+    feat(api): project CRUD with progress calculation
+apps/api/src/modules/tasks/task.controller.ts
+    feat(api): task CRUD, filtering and Kanban positioning
+apps/api/src/modules/tasks/task.routes.ts
+    feat(api): task CRUD, filtering and Kanban positioning
+apps/api/src/modules/tasks/task.schemas.ts
+    feat(api): task CRUD, filtering and Kanban positioning
+apps/api/src/modules/tasks/task.service.ts
+    feat(api): task CRUD, filtering and Kanban positioning
+apps/api/src/modules/workspaces/workspace.controller.ts
+    feat(api): workspace management with role enforcement
+apps/api/src/modules/workspaces/workspace.routes.ts
+    feat(api): workspace management with role enforcement
+apps/api/src/modules/workspaces/workspace.schemas.ts
+    feat(api): workspace management with role enforcement
+apps/api/src/modules/workspaces/workspace.service.ts
+    feat(api): workspace management with role enforcement
+apps/api/src/server.ts
+    fix(api): wire routes, env validation, CSRF, rate limits and error handling
+apps/api/src/test/auth.integration.test.ts
+    test: add automated tests
+apps/api/src/test/global-setup.ts
+    test: add automated tests
+apps/api/src/test/helpers.ts
+    test: add automated tests
+apps/api/src/test/projects-tasks.integration.test.ts
+    test: add automated tests
+apps/api/src/test/tenant-isolation.integration.test.ts
+    test: add automated tests
+apps/api/src/test/workspaces.integration.test.ts
+    test: add automated tests
+apps/api/tsconfig.build.json
+    build(api): separate build config that excludes tests
+apps/api/vitest.config.mts
+    test: add automated tests
+apps/web/index.html
+    build(web): configure Vite, Tailwind, Vitest and TypeScript
+apps/web/package.json
+    build(web): declare runtime, test and tooling dependencies
+apps/web/public/favicon.svg
+    build(web): configure Vite, Tailwind, Vitest and TypeScript
+apps/web/src/App.tsx
+    feat(web): replace Vite starter with routed application
+apps/web/src/components/ActivityList.tsx
+    feat(web): shared application components
+apps/web/src/components/AppLayout.tsx
+    feat(web): shared application components
+apps/web/src/components/AuthShell.tsx
+    feat(web): shared application components
+apps/web/src/components/KanbanBoard.test.tsx
+    test: add automated tests
+apps/web/src/components/KanbanBoard.tsx
+    feat(web): dnd-kit Kanban board with persisted moves
+apps/web/src/components/Logo.tsx
+    feat(web): shared application components
+apps/web/src/components/ProjectFormModal.tsx
+    feat(web): shared application components
+apps/web/src/components/StatusDistribution.tsx
+    feat(web): shared application components
+apps/web/src/components/TaskFormModal.tsx
+    feat(web): shared application components
+apps/web/src/components/TaskTable.tsx
+    feat(web): shared application components
+apps/web/src/components/ui/Avatar.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/Badge.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/Button.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/Field.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/Layout.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/Menu.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/Modal.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/Spinner.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/States.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/Toast.tsx
+    feat(web): reusable UI component system
+apps/web/src/components/ui/ui.test.tsx
+    test: add automated tests
+apps/web/src/features/auth.test.tsx
+    test: add automated tests
+apps/web/src/features/auth.tsx
+    fix(web): auth state, protected routes and workspace context
+apps/web/src/features/workspace.ts
+    fix(web): auth state, protected routes and workspace context
+apps/web/src/index.css
+    feat(web): Tailwind theme with navy and indigo palette
+apps/web/src/lib/api.ts
+    feat(web): API client, queries and formatting helpers
+apps/web/src/lib/cn.ts
+    feat(web): API client, queries and formatting helpers
+apps/web/src/lib/format.test.ts
+    test: add automated tests
+apps/web/src/lib/format.ts
+    feat(web): API client, queries and formatting helpers
+apps/web/src/lib/permissions.test.ts
+    test: add automated tests
+apps/web/src/lib/permissions.ts
+    feat(web): API client, queries and formatting helpers
+apps/web/src/lib/queries.ts
+    feat(web): API client, queries and formatting helpers
+apps/web/src/lib/storage.ts
+    feat(web): API client, queries and formatting helpers
+apps/web/src/lib/types.ts
+    feat(web): API client, queries and formatting helpers
+apps/web/src/main.tsx
+    feat(web): replace Vite starter with routed application
+apps/web/src/pages/AcceptInvitePage.tsx
+    feat(web): application pages
+apps/web/src/pages/BoardPage.tsx
+    feat(web): application pages
+apps/web/src/pages/DashboardPage.tsx
+    feat(web): application pages
+apps/web/src/pages/LoginPage.tsx
+    feat(web): application pages
+apps/web/src/pages/MembersPage.tsx
+    feat(web): application pages
+apps/web/src/pages/NotFoundPage.tsx
+    feat(web): application pages
+apps/web/src/pages/ProjectDetailPage.tsx
+    feat(web): application pages
+apps/web/src/pages/ProjectsPage.tsx
+    feat(web): application pages
+apps/web/src/pages/RegisterPage.tsx
+    feat(web): application pages
+apps/web/src/pages/SettingsPage.tsx
+    feat(web): application pages
+apps/web/src/pages/TaskDetailPage.tsx
+    feat(web): application pages
+apps/web/src/pages/TasksPage.tsx
+    feat(web): application pages
+apps/web/src/pages/WorkspaceHomeRedirect.tsx
+    feat(web): application pages
+apps/web/src/pages/WorkspaceOverviewPage.tsx
+    feat(web): application pages
+apps/web/src/pages/WorkspacesPage.tsx
+    feat(web): application pages
+apps/web/src/pages/auth-pages.test.tsx
+    test: add automated tests
+apps/web/src/pages/dashboard.test.tsx
+    test: add automated tests
+apps/web/src/test/setup.ts
+    test: add automated tests
+apps/web/src/test/utils.tsx
+    test: add automated tests
+apps/web/tsconfig.app.json
+    build(web): configure Vite, Tailwind, Vitest and TypeScript
+apps/web/vercel.json
+    chore(deploy): add Vercel config with same-origin API rewrite
+apps/web/vite.config.ts
+    build(web): configure Vite, Tailwind, Vitest and TypeScript
+docker-compose.yml
+    chore(db): configure local PostgreSQL service
+docs/DEPLOYMENT.md
+    docs: add free-tier deployment guide with verified provider limits
+e2e/global-setup.ts
+    test(e2e): reset the *_e2e database from real migrations
+e2e/journey.spec.ts
+    test(e2e): cover full register-to-logout user journey
+package-lock.json
+    build: align workspace scripts and dependencies
+package.json
+    build: align workspace scripts and dependencies
+playwright.config.ts
+    test(e2e): configure Playwright with isolated API and web servers
+render.yaml
+    chore(deploy): add Render blueprint for the API
+scripts/fix-db-password.sh
+    fix(db): add non-destructive password repair for stale volumes
+
+# Removed files (git rm):
+apps/api/src/modules/auth/auth.rate-limit.ts
+    chore: remove Vite starter / duplicate file
+apps/web/README.md
+    chore: remove Vite starter / duplicate file
+apps/web/public/icons.svg
+    chore: remove Vite starter / duplicate file
+apps/web/src/App.css
+    chore: remove Vite starter / duplicate file
+apps/web/src/assets/hero.png
+    chore: remove Vite starter / duplicate file
+apps/web/src/assets/react.svg
+    chore: remove Vite starter / duplicate file
+apps/web/src/assets/vite.svg
+    chore: remove Vite starter / duplicate file
