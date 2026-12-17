@@ -1,8 +1,6 @@
-
 import type { RequestHandler } from "express";
-import {
-  ACCESS_COOKIE_NAME,
-} from "./auth.cookies";
+import { unauthorized } from "../../lib/errors";
+import { ACCESS_COOKIE_NAME } from "./auth.cookies";
 import { verifyAccessToken } from "./token";
 
 declare global {
@@ -13,27 +11,11 @@ declare global {
   }
 }
 
-export const requireAuth: RequestHandler = (req, res, next) => {
+export const requireAuth: RequestHandler = (req, _res, next) => {
   const token = req.cookies?.[ACCESS_COOKIE_NAME];
-
-  if (!token) {
-    res.status(401).json({
-      success: false,
-      message: "Authentication required",
-    });
-    return;
-  }
-
+  if (!token) return next(unauthorized());
   const userId = verifyAccessToken(token);
-
-  if (!userId) {
-    res.status(401).json({
-      success: false,
-      message: "Invalid or expired authentication token",
-    });
-    return;
-  }
-
+  if (!userId) return next(unauthorized("Invalid or expired authentication token"));
   req.userId = userId;
   next();
 };
